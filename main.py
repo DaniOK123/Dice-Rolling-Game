@@ -8,37 +8,50 @@ for elemento in dati["numeri"]:
     print(elemento["dice"])
 
 
-
 def roll():
 
     while True:
+        
+        print('What you wanna do? \nPress 1 to roll the dice. \nPress 2 to leave the game. \nPress 3 to cancel all your saved numbers.')
 
-        choice = input('Roll the dice? (y/n): ')
+        try:
+            choice = int(input('What you wanna do? (1, 2, 3): '))
+        except ValueError:
+            print('It has to be a number!')
+            continue
 
-        if choice == 'n':
+        if choice == 2:
             print('Thanks for playing!')
             break
 
-        elif choice == 'y':
+        elif choice == 1:
             random_number = random.randint(1, 6)
             print(f'Your number is: {random_number}')
-
-            dati["numeri"].append({"dice" : random_number})
-
+            dati["numeri"].append({"dice": random_number})
             with open("collection.json", "w") as f:
-                json.dump(dati, f, indent = 4, ensure_ascii = False)
-
-            with open("collection.json", "r") as f:
-                numeri = json.load(f)
-
-            for elemento in numeri["numeri"]:
+                json.dump(dati, f, indent=4, ensure_ascii=False)
+            for elemento in dati["numeri"]:
                 print(elemento["dice"])
+        
+        elif choice == 3:
+            break
 
         else:
             print('Invalid choice!')
 
-        #non utilizziamo il continue perchè, senza la terminologia break il ciclo ripartirebbe comunque, continue sarebbe ridondante 
+    return choice
 
 
+def delete(choice):
+    if choice == 3:
+        dati["numeri"] = []
+        with open("collection.json", "w") as f:
+            json.dump(dati, f, indent=4, ensure_ascii=False)
+        print("Numeri cancellati!")
 
-roll()
+
+while True:
+    scelta = roll()
+    delete(scelta)
+    if scelta == 2:
+        break
